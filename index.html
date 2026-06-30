@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог — Скандинавская мебель</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+/* =============================================
+   Custom Properties
+   ============================================= */
+:root {
+  --color-bg: #FAF8F5;
+  --color-surface: #FFFFFF;
+  --color-text: #1A1A1A;
+  --color-text-secondary: #6B6560;
+  --color-text-muted: #9E9890;
+  --color-accent: #B5694E;
+  --color-border: rgba(26, 26, 26, 0.08);
+  --color-border-strong: rgba(26, 26, 26, 0.12);
+
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-10: 80px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+
+  --ease-smooth: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --transition-fast: 280ms var(--ease-smooth);
+  --transition-base: 400ms var(--ease-out-soft);
+  --transition-slow: 500ms var(--ease-out-soft);
+
+  --shadow-hover: 0 12px 32px rgba(26, 26, 26, 0.07);
+}
+
+/* =============================================
+   Reset & Base
+   ============================================= */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-bg);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+/* =============================================
+   Catalog Section
+   ============================================= */
+.catalog {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-10) var(--space-3);
+}
+
+/* =============================================
+   Section Header
+   ============================================= */
+.catalog__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.catalog__heading {
+  flex-shrink: 0;
+}
+
+.catalog__title {
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin-bottom: var(--space-1);
+}
+
+.catalog__subtitle {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+/* =============================================
+   Filter Chips
+   ============================================= */
+.catalog__filters {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-2);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-text-secondary);
+  background-color: transparent;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 100px;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.filter-chip:hover {
+  color: var(--color-text);
+  border-color: rgba(26, 26, 26, 0.25);
+  background-color: rgba(26, 26, 26, 0.03);
+}
+
+.filter-chip:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.filter-chip--active {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  border-color: var(--color-text);
+}
+
+.filter-chip--active:hover {
+  background-color: #333333;
+  color: var(--color-bg);
+  border-color: #333333;
+}
+
+/* =============================================
+   Card Grid
+   ============================================= */
+.catalog__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+/* =============================================
+   Product Card
+   ============================================= */
+.card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  transition:
+    transform var(--transition-slow),
+    box-shadow var(--transition-slow);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* --- Smooth filter transitions --- */
+.card--fading {
+  opacity: 0;
+  transform: scale(0.97) translateY(4px);
+  transition:
+    opacity 300ms var(--ease-in-out),
+    transform 300ms var(--ease-in-out);
+}
+
+.card--hidden {
+  display: none;
+}
+
+.card--revealing {
+  opacity: 0;
+  transform: scale(0.97) translateY(8px);
+}
+
+.card--revealed {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transition:
+    opacity 450ms var(--ease-out-soft),
+    transform 450ms var(--ease-out-soft);
+}
+
+/* ----- Media Wrapper -----
+   Wraps both the image area and the cart button.
+   position:relative so the absolutely-positioned
+   cart button sits over the image without being
+   clipped by .card__media's overflow:hidden.
+   ----------------------------------------------- */
+.card__media-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* ----- Card Media (image container) ----- */
+.card__media {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: #F0EDE8;
+}
+
+.card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 800ms var(--ease-out-soft);
+}
+
+.card:hover .card__image {
+  transform: scale(1.03);
+}
+
+/* ----- Badge ----- */
+.card__badge {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.card__badge--new,
+.card__badge--hit {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+.card__badge--sale {
+  background-color: var(--color-accent);
+  color: #FFFFFF;
+}
+
+/* ----- Favorite Button ----- */
+.card__favorite {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition:
+    background-color var(--transition-fast),
+    transform 350ms var(--ease-out-soft);
+}
+
+.card__favorite:hover {
+  background-color: rgba(255, 255, 255, 1);
+  transform: scale(1.1);
+}
+
+.card__favorite:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.card__favorite-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--color-text-secondary);
+  transition:
+    color 350ms var(--ease-smooth),
+    fill 350ms var(--ease-smooth);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.card__favorite:hover .card__favorite-icon {
+  color: var(--color-accent);
+}
+
+.card__favorite--active .card__favorite-icon {
+  color: var(--color-accent);
+  fill: var(--color-accent);
+}
+
+/* ----- Cart Button -----
+   Absolutely positioned within .card__media-wrap
+   so it overlays the bottom of the image without
+   being clipped by .card__media overflow:hidden.
+   ----------------------------------------------- */
+.card__cart-btn {
+  position: absolute;
+  bottom: var(--space-2);
+  left: var(--space-2);
+  right: var(--space-2);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px var(--space-2);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  color: #FFFFFF;
+  background-color: rgba(26, 26, 26, 0.88);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-radius: var(--radius-sm);
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition:
+    opacity 400ms var(--ease-out-soft),
+    transform 400ms var(--ease-out-soft),
+    background-color var(--transition-fast);
+}
+
+.card:hover .card__cart-btn {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.card__cart-btn:hover {
+  background-color: rgba(26, 26, 26, 1);
+}
+
+.card__cart-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.card__cart-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* ----- Card Body ----- */
+.card__body {
+  padding: var(--space-2) var(--space-2) var(--space-3);
+  padding-top: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-grow: 1;
+}
+
+.card__category {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.card__name {
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-text);
+}
+
+.card__pricing {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  margin-top: 2px;
+}
+
+.card__price {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.card__price-old {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+/* =============================================
+   Footer / Show More
+   ============================================= */
+.catalog__footer {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--space-2);
+}
+
+.catalog__more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 14px var(--space-4);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-accent);
+  background-color: transparent;
+  border: 1.5px solid var(--color-accent);
+  border-radius: 100px;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    transform 350ms var(--ease-out-soft);
+}
+
+.catalog__more-btn:hover {
+  background-color: var(--color-accent);
+  color: #FFFFFF;
+}
+
+.catalog__more-btn:active {
+  transform: scale(0.97);
+}
+
+.catalog__more-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.catalog__more-icon {
+  width: 16px;
+  height: 16px;
+  transition: transform 350ms var(--ease-out-soft);
+}
+
+.catalog__more-btn:hover .catalog__more-icon {
+  transform: translateY(2px);
+}
+
+/* =============================================
+   Responsive: Tablet header stack (< 960px)
+   ============================================= */
+@media (max-width: 959px) {
+  .catalog__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .catalog__filters {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .catalog__filters::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* =============================================
+   Responsive: Tablet (≥ 768px)
+   ============================================= */
+@media (min-width: 768px) {
+  .catalog {
+    padding: var(--space-10) var(--space-4);
+  }
+
+  .catalog__title {
+    font-size: 36px;
+  }
+
+  .catalog__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+  }
+}
+
+/* =============================================
+   Responsive: Desktop (≥ 1200px)
+   ============================================= */
+@media (min-width: 1200px) {
+  .catalog {
+    padding: var(--space-10) var(--space-6);
+  }
+
+  .catalog__title {
+    font-size: 40px;
+  }
+
+  .catalog__grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-3);
+  }
+}
+
+/* =============================================
+   Responsive: ≤ 767px — mobile layout
+   Cart button: absolute to .card bottom,
+   full-width bar, always visible.
+   ============================================= */
+@media (max-width: 767px) {
+  .catalog {
+    padding: var(--space-5) var(--space-2);
+  }
+
+  .catalog__header {
+    margin-bottom: var(--space-4);
+  }
+
+  .catalog__title {
+    font-size: 26px;
+  }
+
+  .catalog__subtitle {
+    font-size: 14px;
+  }
+
+  .catalog__grid {
+    gap: 10px;
+  }
+
+  /* Wrapper loses positioning context on mobile
+     so the cart button positions relative to .card */
+  .card__media-wrap {
+    position: static;
+  }
+
+  /* Card becomes the positioning parent,
+     with bottom padding reserving space for the button */
+  .card {
+    position: relative;
+    padding-bottom: 38px;
+  }
+
+  .card__body {
+    padding: 12px 12px 10px;
+    gap: 4px;
+  }
+
+  .card__category {
+    font-size: 10px;
+  }
+
+  .card__name {
+    font-size: 13px;
+  }
+
+  .card__price {
+    font-size: 14px;
+  }
+
+  .card__price-old {
+    font-size: 12px;
+  }
+
+  .card__badge {
+    top: var(--space-1);
+    left: var(--space-1);
+    padding: 3px 8px;
+    font-size: 10px;
+  }
+
+  .card__favorite {
+    top: var(--space-1);
+    right: var(--space-1);
+    width: 32px;
+    height: 32px;
+  }
+
+  .card__favorite-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Cart button — pinned to the bottom of .card */
+  .card__cart-btn {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: auto;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    margin: 0;
+    border-radius: 0 0 calc(var(--radius-md) - 1px) calc(var(--radius-md) - 1px);
+    background-color: var(--color-text);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    padding: 11px 12px;
+    font-size: 12px;
+  }
+
+  .card:hover .card__cart-btn {
+    transform: none;
+  }
+
+  .catalog__more-btn {
+    padding: 12px var(--space-3);
+    font-size: 13px;
+  }
+}
+
+/* =============================================
+   Responsive: ≤ 530px — filters wrap to 2 rows
+   ============================================= */
+@media (max-width: 530px) {
+  .catalog__filters {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 6px;
+  }
+
+  .filter-chip {
+    padding: 7px 14px;
+    font-size: 13px;
+  }
+
+  .catalog__header {
+    gap: var(--space-2);
+  }
+}
+
+/* =============================================
+   Responsive: ≤ 460px — tighter spacing
+   ============================================= */
+@media (max-width: 460px) {
+  .catalog {
+    padding: var(--space-4) 12px;
+  }
+
+  .catalog__header {
+    margin-bottom: var(--space-3);
+  }
+
+  .catalog__title {
+    font-size: 24px;
+  }
+
+  .catalog__subtitle {
+    font-size: 13px;
+  }
+
+  .catalog__grid {
+    gap: 8px;
+    margin-bottom: var(--space-4);
+  }
+
+  .card {
+    border-radius: var(--radius-sm);
+    padding-bottom: 33px;
+  }
+
+  .card__body {
+    padding: 10px 8px 8px;
+    gap: 3px;
+  }
+
+  .card__name {
+    font-size: 12px;
+  }
+
+  .card__price {
+    font-size: 13px;
+  }
+
+  .card__price-old {
+    font-size: 11px;
+  }
+
+  .card__cart-btn {
+    padding: 9px 8px;
+    font-size: 11px;
+    gap: 4px;
+    border-radius: 0 0 calc(var(--radius-sm) - 1px) calc(var(--radius-sm) - 1px);
+  }
+
+  .card__cart-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .card__badge {
+    top: 6px;
+    left: 6px;
+    padding: 2px 6px;
+    font-size: 9px;
+    border-radius: 4px;
+  }
+
+  .card__favorite {
+    top: 6px;
+    right: 6px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .card__favorite-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .filter-chip {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+}
+
+/* =============================================
+   Responsive: ≤ 380px — minimal for 360px
+   ============================================= */
+@media (max-width: 380px) {
+  .catalog {
+    padding: var(--space-3) 8px;
+  }
+
+  .catalog__header {
+    margin-bottom: var(--space-2);
+    gap: 10px;
+  }
+
+  .catalog__title {
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+
+  .catalog__subtitle {
+    font-size: 12px;
+  }
+
+  .catalog__grid {
+    gap: 6px;
+    margin-bottom: var(--space-3);
+  }
+
+  .card {
+    padding-bottom: 30px;
+  }
+
+  .card__body {
+    padding: 8px 6px 6px;
+    gap: 2px;
+  }
+
+  .card__category {
+    font-size: 9px;
+    letter-spacing: 0.06em;
+  }
+
+  .card__name {
+    font-size: 11px;
+  }
+
+  .card__price {
+    font-size: 12px;
+  }
+
+  .card__price-old {
+    font-size: 10px;
+  }
+
+  .card__pricing {
+    gap: 4px;
+    margin-top: 2px;
+  }
+
+  .card__cart-btn {
+    padding: 8px 6px;
+    font-size: 10px;
+  }
+
+  .card__badge {
+    top: 5px;
+    left: 5px;
+    padding: 2px 5px;
+    font-size: 8px;
+  }
+
+  .card__favorite {
+    top: 5px;
+    right: 5px;
+    width: 26px;
+    height: 26px;
+  }
+
+  .card__favorite-icon {
+    width: 13px;
+    height: 13px;
+  }
+
+  .filter-chip {
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+
+  .catalog__filters {
+    gap: 5px;
+  }
+
+  .catalog__more-btn {
+    padding: 10px var(--space-2);
+    font-size: 12px;
+  }
+
+  .catalog__footer {
+    padding-top: var(--space-1);
+  }
+}
+
+/* =============================================
+   Reduced Motion
+   ============================================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms;
+    transition-duration: 0.01ms;
+  }
+}
+  </style>
+</head>
+
+<body>
+
+  <section class="catalog" aria-labelledby="catalog-title">
+    <header class="catalog__header">
+      <div class="catalog__heading">
+        <h2 class="catalog__title" id="catalog-title">Каталог</h2>
+        <p class="catalog__subtitle">Простые формы, натуральные материалы, уют на каждый день</p>
+      </div>
+
+      <nav class="catalog__filters" aria-label="Фильтры категорий">
+        <button class="filter-chip filter-chip--active" data-filter="all" type="button">Все</button>
+        <button class="filter-chip" data-filter="chairs" type="button">Стулья</button>
+        <button class="filter-chip" data-filter="tables" type="button">Столы</button>
+        <button class="filter-chip" data-filter="lamps" type="button">Лампы</button>
+        <button class="filter-chip" data-filter="storage" type="button">Хранение</button>
+      </nav>
+    </header>
+
+    <div class="catalog__grid">
+
+      <!-- Card 1 -->
+      <article class="card" data-category="chairs">
+        <div class="card__media-wrap">
+          <div class="card__media">
+            <img class="card__image"
+              src="https://images.pexels.com/photos/7602900/pexels-photo-7602900.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=750&w=600"
+              alt="Минималистичное деревянное кресло Осло в скандинавском стиле" loading="lazy">
+          </div>
+          <span class="card__badge card__badge--new">New</span>
+          <button class="card__favorite" type="button" aria-label="Добавить в избранное">
+            <svg class="card__favorite-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <button class="card__cart-btn" type="button">
+            <svg class="card__cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            В корзину
+          </button>
+        </div>
+        <div class="card__body">
+          <span class="card__category">Стулья</span>
+          <h3 class="card__name">Кресло Осло Уют</h3>
+          <div class="card__pricing">
+            <span class="card__price">24 990 ₽</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="card" data-category="chairs">
+        <div class="card__media-wrap">
+          <div class="card__media">
+            <img class="card__image"
+              src="https://images.pexels.com/photos/7563458/pexels-photo-7563458.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=750&w=600"
+              alt="Уютное бежевое кресло Берген с мягкой обивкой" loading="lazy">
+          </div>
+          <span class="card__badge card__badge--sale">−15%</span>
+          <button class="card__favorite" type="button" aria-label="Добавить в избранное">
+            <svg class="card__favorite-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <button class="card__cart-btn" type="button">
+            <svg class="card__cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            В корзину
+          </button>
+        </div>
+        <div class="card__body">
+          <span class="card__category">Стулья</span>
+          <h3 class="card__name">Стул Берген Макс</h3>
+          <div class="card__pricing">
+            <span class="card__price">12 490 ₽</span>
+            <span class="card__price-old">14 690 ₽</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="card" data-category="tables">
+        <div class="card__media-wrap">
+          <div class="card__media">
+            <img class="card__image"
+              src="https://images.pexels.com/photos/9566054/pexels-photo-9566054.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=750&w=600"
+              alt="Минималистичная деревянная консоль Стокгольм с вазой" loading="lazy">
+          </div>
+          <span class="card__badge card__badge--hit">Hit</span>
+          <button class="card__favorite" type="button" aria-label="Добавить в избранное">
+            <svg class="card__favorite-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <button class="card__cart-btn" type="button">
+            <svg class="card__cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            В корзину
+          </button>
+        </div>
+        <div class="card__body">
+          <span class="card__category">Столы</span>
+          <h3 class="card__name">Стол Стокгольм</h3>
+          <div class="card__pricing">
+            <span class="card__price">34 990 ₽</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="card" data-category="tables">
+        <div class="card__media-wrap">
+          <div class="card__media">
+            <img class="card__image"
+              src="https://images.pexels.com/photos/10903296/pexels-photo-10903296.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=750&w=600"
+              alt="Деревянный столик Хельсинки с вазой белых лилий" loading="lazy">
+          </div>
+          <button class="card__favorite" type="button" aria-label="Добавить в избранное">
+            <svg class="card__favorite-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <button class="card__cart-btn" type="button">
+            <svg class="card__cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            В корзину
+          </button>
+        </div>
+        <div class="card__body">
+          <span class="card__category">Столы</span>
+          <h3 class="card__name">Консоль Хельсинки</h3>
+          <div class="card__pricing">
+            <span class="card__price">22 490 ₽</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="card" data-category="lamps">
+        <div class="card__media-wrap">
+          <div class="card__media">
+            <img class="card__image"
+              src="https://images.pexels.com/photos/7193656/pexels-photo-7193656.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=750&w=600"
+              alt="Белая настольная лампа Копенгаген на деревянном табурете" loading="lazy">
+          </div>
+          <span class="card__badge card__badge--new">New</span>
+          <button class="card__favorite" type="button" aria-label="Добавить в избранное">
+            <svg class="card__favorite-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <button class="card__cart-btn" type="button">
+            <svg class="card__cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            В корзину
+          </button>
+        </div>
+        <div class="card__body">
+          <span class="card__category">Лампы</span>
+          <h3 class="card__name">Лампа Копенгаген</h3>
+          <div class="card__pricing">
+            <span class="card__price">8 990 ₽</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 6 -->
+      <article class="card" data-category="lamps">
+        <div class="card__media-wrap">
+          <div class="card__media">
+            <img class="card__image"
+              src="https://images.pexels.com/photos/7193652/pexels-photo-7193652.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=750&w=600"
+              alt="Элегантная настольная лампа Орхус рядом с растением" loading="lazy">
+          </div>
+          <button class="card__favorite" type="button" aria-label="Добавить в избранное">
+            <svg class="card__favorite-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <button class="card__cart-btn" type="button">
+            <svg class="card__cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            В корзину
+          </button>
+        </div>
+        <div class="card__body">
+          <span class="card__category">Лампы</span>
+          <h3 class="card__name">Торшер Орхус Мини</h3>
+          <div class="card__pricing">
+            <span class="card__price">11 990 ₽</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 7 -->
+      <article class="card" data-category="storage">
+        <div class="card__media-wrap">
+          <div class="card__media">
+            <img class="card__image"
+              src="https://images.pexels.com/photos/11689776/pexels-photo-11689776.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=750&w=600"
+              alt="Деревянный стеллаж Тампере с декоративными предметами" loading="lazy">
+          </div>
+          <span class="card__badge card__badge--sale">−20%</span>
+          <button class="card__favorite" type="button" aria-label="Добавить в избранное">
+            <svg class="card__favorite-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <button class="card__cart-btn" type="button">
+            <svg class="card__cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            В корзину
+          </button>
+        </div>
+        <div class="card__body">
+          <span class="card__category">Хранение</span>
+          <h3 class="card__name">Стеллаж Тампере</h3>
+          <div class="card__pricing">
+            <span class="card__price">27 990 ₽</span>
+            <span class="card__price-old">34 990 ₽</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 8 -->
+      <article class="card" data-category="storage">
+        <div class="card__media-wrap">
+          <div class="card__media">
+            <img class="card__image"
+              src="https://images.pexels.com/photos/9565723/pexels-photo-9565723.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=750&w=600"
+              alt="Минималистичная белая полка Гётеборг с декором" loading="lazy">
+          </div>
+          <span class="card__badge card__badge--hit">Hit</span>
+          <button class="card__favorite" type="button" aria-label="Добавить в избранное">
+            <svg class="card__favorite-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <button class="card__cart-btn" type="button">
+            <svg class="card__cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            В корзину
+          </button>
+        </div>
+        <div class="card__body">
+          <span class="card__category">Хранение</span>
+          <h3 class="card__name">Полка Гётеборг</h3>
+          <div class="card__pricing">
+            <span class="card__price">6 490 ₽</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <footer class="catalog__footer">
+      <button class="catalog__more-btn" type="button">
+        Показать ещё
+        <svg class="catalog__more-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </button>
+    </footer>
+  </section>
+
+  <script>
+document.addEventListener('DOMContentLoaded', () => {
+  initFilters();
+  initFavorites();
+});
+
+/* =========================================
+   FILTER CHIPS
+   ========================================= */
+function initFilters() {
+  const chips = document.querySelectorAll('.filter-chip');
+  const cards = document.querySelectorAll('.card');
+  let busy = false;
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      if (busy) return;
+      if (chip.classList.contains('filter-chip--active')) return;
+
+      document.querySelector('.filter-chip--active')
+        ?.classList.remove('filter-chip--active');
+      chip.classList.add('filter-chip--active');
+
+      applyFilter(chip.getAttribute('data-filter'));
+    });
+  });
+
+  function applyFilter(filter) {
+    busy = true;
+
+    const targets = new Set();
+    cards.forEach((card) => {
+      const cat = card.getAttribute('data-category');
+      if (filter === 'all' || cat === filter) targets.add(card);
+    });
+
+    /* Phase 1: fade ALL currently-visible cards out */
+    const visible = [...cards].filter(c => !c.classList.contains('card--hidden'));
+
+    visible.forEach((card) => {
+      card.classList.remove('card--revealed');
+      card.classList.add('card--fading');
+    });
+
+    /* Phase 2: after fade-out, swap visibility & reveal */
+    const FADE_OUT = 300;
+
+    setTimeout(() => {
+      cards.forEach((card) => {
+        card.classList.remove('card--fading', 'card--revealing', 'card--revealed');
+        card.classList.add('card--hidden');
+      });
+
+      let idx = 0;
+      targets.forEach((card) => {
+        card.classList.remove('card--hidden');
+        card.classList.add('card--revealing');
+        card.style.transitionDelay = (idx * 55) + 'ms';
+        idx++;
+      });
+
+      void document.body.offsetHeight;
+
+      targets.forEach((card) => {
+        card.classList.remove('card--revealing');
+        card.classList.add('card--revealed');
+      });
+
+      const cleanupTime = idx * 55 + 500;
+      setTimeout(() => {
+        cards.forEach((card) => {
+          card.style.transitionDelay = '';
+          card.classList.remove('card--revealed');
+        });
+        busy = false;
+      }, cleanupTime);
+    }, FADE_OUT);
+  }
+}
+
+/* =========================================
+   FAVORITE TOGGLE
+   ========================================= */
+function initFavorites() {
+  document.querySelectorAll('.card__favorite').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+
+      btn.style.transform = 'scale(0.8)';
+
+      setTimeout(() => {
+        btn.classList.toggle('card__favorite--active');
+        btn.style.transform = 'scale(1.15)';
+
+        setTimeout(() => {
+          btn.style.transform = '';
+        }, 220);
+      }, 140);
+
+      const willBeActive = !btn.classList.contains('card__favorite--active');
+      btn.setAttribute(
+        'aria-label',
+        willBeActive ? 'Убрать из избранного' : 'Добавить в избранное'
+      );
+    });
+  });
+}
+  </script>
+</body>
+</html>
